@@ -110,19 +110,20 @@ label{
     padding: var(--space-xs);
     margin-bottom: calc(var(--space-sm) - 5px) ;
     font-size: 1.05rem;   
+    font-weight: 500;
 }
 
 .Question{
-    margin-bottom: var(--space-xs);
+    margin-bottom: var(--space-sm);
     padding-left: var(--space-xs);
-    font-weight: 500;
+    font-weight: 600;
     white-space: wrap;
     font-size: 1.2rem;  
 }
 
 .Choices{
     list-style: none;
-    line-height: 2;
+    line-height: 1.5;
     background-color: rgba(255, 4, 4, 0.1);
 }
 
@@ -134,20 +135,25 @@ li{
   border-top: 2px solid;
   border-bottom: 2px solid;
   cursor: pointer;
-  
 }
 
 li:hover{
  padding-left: calc(var(--space-xs) + 10px);
  background-color: gray;
- transform: scale(1.05);
+ transform: scale(1.1);
  box-shadow: var(--shadow-md);
- border: none;
- border-radius: 10px;
+ border: 2px solid;
+ border-radius: 5px;
+}
+
+li.disabled{
+  color: gray;
+  cursor: not-allowed;
+  pointer-events: none;
 }
 
 li.selected{
-    background-color:darkgreen;
+  background-color:darkgreen;
 }
 
 
@@ -164,6 +170,7 @@ li.selected{
     width: 110px;
     background-color: rgba(255, 4, 4, 0.1);
     border: 1px solid transparent;
+    color:black;
     border-radius: 10px;
 }
 
@@ -179,7 +186,6 @@ li.selected{
 
 .main_bar{
     margin: 10px;
-    border-radius: 10px;
     border: 2px solid;
     position: relative;
     height: 22.5px;
@@ -189,10 +195,10 @@ li.selected{
 .Precentege{
     text-align: center;
     font-size: 1.2rem;
-    text-shadow: 0 1px 1px rgb(17, 16, 16);
+    text-shadow: 0 0px 1px rgb(31, 30, 30);
     z-index: 1;
     position: absolute;
-    left: 39%;
+    left: 40%;
     top: -10%;
 }
 
@@ -200,7 +206,6 @@ li.selected{
     transition: width 0.3s ease;
     background-color: darkgreen;
     z-index: 0;
-    border-radius: 10px;
     height: 100%;  
     width: 0%;  
 }
@@ -211,15 +216,21 @@ li.selected{
     display: none;
 }
 .result_continer{
-    background-color:rgb(100, 31, 8) ;
+    background-color:rgb(219, 150, 129) ;
     padding: var(--space-xs);
-    width: 200px;
+    width: 270px;
     border-radius: 10px;
-    box-shadow: var(--shadow-lg);
+    border: 1px solid rgb(189, 111, 88) ;
+    box-shadow: var(--shadow-md);
+    transition: all 1s ease-in-out ;
+}
+
+.result_continer:hover{
+    transform: scale(1.1);
 }
 
 .Result{
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     text-shadow: 1px 0 2px gray;
 }
 
@@ -231,19 +242,126 @@ li.selected{
     font-style: oblique;
 }
 
+.main3 button{
+    margin-left: 60px;
+}
 
+
+/*Error Messege*/
+
+.Error_Messege{
+    background-color: var(--test_frame_color);
+    border: 2px solid rgb(189, 111, 88) ;
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    height: 70px;
+    width: 300px;
+    position: absolute;
+    display: none;
+
+}
+
+.M_Status{
+    margin-top: 3px;
+}
+
+.fa-xmark{
+    color: rgba(247, 19, 19, 0.8);
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    transition: all .5s ease-in-out;
+    cursor: pointer;
+}
+
+.fa-xmark:hover{
+    color:rgb(248, 9, 9);
+    transform: scale(1.2);
+}
+
+.M_Status p{
+    font-size: 1.35rem;
+    margin-left: calc(var(--space-xs) - 5px);
+    position: absolute;
+    left: 4px;
+    top: 1px;
+}
+
+#Error{
+    text-align: center;
+    white-space:nowrap;
+    margin-top: calc(var(--space-xl) - 15px);
+    font-size: 1.2rem;  
+}
+
+/*Answers*/
+.Answers{
+    position: absolute;
+    top: 0.5px;
+    right: 0;
+    background-color: var(--test_frame_color);
+    border: 2px solid;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    transition: all 0.5s ease-in-out;
+    border-right: none;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    width: 200px;
+    height: 140px;
+    overflow-y: auto;
+}
+.Answers h1{
+    font-size: 1.5rem;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: var(--space-xs);
+    
+}
+
+.divided{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-bottom: var(--space-xs);
+    font-size: 0.7rem;
+}
+
+
+.Container{
+    font-size: 0.6rem;
+    display: flex;
+    justify-content:space-evenly;
+    border-top: 2px solid;
+    margin-bottom: var(--space-xs);
+    white-space: wrap;
+    position: relative;
+}
+
+.Container p{
+  margin-top: var(--space-xs);
+  
+}
+
+#Num{
+  position: absolute;
+  left: 2px;
+  top: -9px;
+}
+
+/*Dark mode*/
 @media (prefers-color-scheme:dark){
     body{
         --body_bg: linear-gradient(to top right,darkblue,rgba(78, 77, 77, 0.5),darkgreen);
-        --shadow-sm: 0 1px 2px rgba(255, 255, 255, 0.1);
+        --shadow-sm: 0 1px 2px rgba(200, 200, 200, 0.1);
         --shadow-md: 0 4px 6px rgba(255, 255, 255, 0.2);
         --shadow-lg: 0 10px 15px rgba(255, 255, 255, 0.3);
         --color-text_s: #b4c1da;
     }
 
-    .main1,.main2,.main3{
+    .main1,.main2,.main3,.Error_Messege,.Answers{
        --test_frame_color:rgb(105, 49, 31);
-        color: #ffffff;
+        color: rgba(255, 255, 255, 0.77);
     }
 
     Progress{
@@ -251,7 +369,41 @@ li.selected{
     }
 
     .Submit,.main1 button,.main3 button{
-        color:white;
+        color:rgb(255, 252, 252);
         border: 2px solid rgba(129, 129, 129, 0.493)
     }
+
+    .Next,.Prev{
+        color:rgba(255, 255, 255, 0.77); 
+    }
+
+}
+
+/*Width Changes*/
+@media screen and (min-width:720px) {
+
+.Answers{
+    width: 300px;
+    height: 200px;
+}
+
+.Answers h1{
+    font-size: 1.9rem;
+    margin-left: calc(var(--space-xl) + var(--space-xs));
+}
+
+.divided{
+    font-size: 1rem;
+
+}
+
+.Container{
+    font-size: 0.9rem;
+    position: relative;
+}
+
+#Num{
+  position: absolute;
+  margin-left: var(--space-xs);
+}
 }

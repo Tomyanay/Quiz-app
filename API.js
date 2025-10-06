@@ -28,6 +28,10 @@ const Precentege=document.getElementsByClassName('Precentege')[0]
 const Result=document.getElementsByClassName('Result')[0]
 const compliment=document.getElementsByClassName('compliment')[0]
 
+const Error_display=document.getElementsByClassName('Error_Messege')[0]
+const exit_button=document.getElementsByClassName('fa-xmark')[0]
+
+const Answers=document.getElementsByClassName('Answers')[0]
 
 //Veriables
 let current_num=1
@@ -36,15 +40,17 @@ let Stored_api_data=null
 let Chosen_answers=[]
 let points=0
 let total_question_value=null
+let error_messege=false
+
 
 //Events for the input in order to make sure that we choose the specific number of questions
 question_num.addEventListener('input',(e)=>{
-    if(e.target.value>25){e.target.value='25'}
+    if(e.target.value>30){e.target.value='30'}
     if(e.target.value==='0' || e.target.value===''){;e.target.value=1}
     e.target.value=e.target.value.slice(0,2)})
 
 Question_num2.addEventListener('input',(e)=>{
-    if(e.target.value>25){e.target.value='25'}
+    if(e.target.value>30){e.target.value='30'}
     if(e.target.value==='0' || e.target.value===''){;e.target.value=1}
     e.target.value=e.target.value.slice(0,2)})
 
@@ -60,6 +66,7 @@ async function Quiz_API(Choice) {
 
     else if(Choice===3){
     main3.style.display='none'
+    Answers.style.display='none'
     respond= await fetch(`https://opentdb.com/api.php?amount=${Question_num2.value}&type=multiple`,{})}
 
     const data=await respond.json()
@@ -92,9 +99,8 @@ function Test_function(data){
 
     if(current_num===Number(total_question_value)){
         next_page.disabled =true
-        if(current_num===1){Prev_page.disabled=true}
-        else{Prev_page.disabled=false}
-        Submit.style.display='block'}
+        if(current_num!==1){Prev_page.disabled=false}
+        Submit.style.display='inline-block'}
     
 
     if(current_num>1 && current_num<Number(total_question_value)){
@@ -136,9 +142,7 @@ function answers(data){
 Choices.forEach((option,index)=>{
     option.addEventListener('click',(e)=>{
         Choices.forEach((option,index2)=>{
-          if(index!==index2){
-           option.classList.remove('selected')
-          }
+          if(index!==index2){option.classList.remove('selected')}
           else{
              e.target.classList.add('selected')
              Chosen_answers.splice(current_num-1,1,e.target.innerText)}})
@@ -148,20 +152,48 @@ Choices.forEach((option,index)=>{
 
 next_page.addEventListener('click',()=>{
     if(Chosen_answers.length<current_num){
-        alert('Please Choose an answer!')
-        return}
+        if(!error_messege){
+            Error_display.style.display='block'
+            main2.style.opacity=0.3
+            Choices.forEach((value)=>{value.classList.add('disabled')})
+            error_messege=true}
+        
+        return
+    }
     current_num+=1
     Test_function(Stored_api_data)})
 
 Prev_page.addEventListener('click',()=>{
-    current_num-=1
-    Test_function(Stored_api_data)})
+    if(!error_messege){
+     current_num-=1
+     Test_function(Stored_api_data)}
+})
+
+
+//Exiting the error messege
+exit_button.addEventListener('click',()=>{
+     Error_display.style.display='none'
+     main2.style.opacity=1
+     Choices.forEach((value)=>{value.classList.remove('disabled')})
+     Submit.style.pointerEvents='all'
+     error_messege=false})
+
 
 //Getting the final score for our test
 Submit.addEventListener('click',()=>{
     if(Chosen_answers.length<current_num){
-        alert('Please Choose an answer!')
-        return}
+         if(!error_messege){
+            Error_display.style.display='block'
+            main2.style.opacity=0.3
+            Submit.style.disabled='true'
+            Choices.forEach((value)=>{
+                value.classList.add('disabled')
+            })
+            Submit.style.pointerEvents='none'
+            error_messege=true}
+        
+         return
+        }
     
     for(i=0;i<Chosen_answers.length;i++){
         if(Chosen_answers[i]===Stored_api_data.results[i].correct_answer){points++}
@@ -175,14 +207,44 @@ Submit.addEventListener('click',()=>{
 
 })
 
+/*Creates the frame that contains the question number the user answer
+and the correct answer for each question*/
+
 function Correct_answers(){
-    for(i=0;i<Chosen_answers.length;i++){
-        console.log(`${i+1}:${Stored_api_data.results[i].correct_answer}`)}
+    Answers.style.display='block'
+    const ff=document.querySelectorAll('.Container')
+    ff.forEach((value)=>{value.remove()})
+
+    for(let i=0;i<Chosen_answers.length;i++){
+        const number=document.createElement('p')
+        number.id="Num"
+        number.textContent=i+1
+        
+
+        const frame=document.createElement('div')
+        frame.classList.add('Container')
+
+
+        const Your=document.createElement('p')
+        Your.innerHTML=Chosen_answers[i]
+
+        const Correct=document.createElement('p')
+        Correct.innerHTML=Stored_api_data.results[i].correct_answer
+
+        if(Correct.innerHTML===Your.innerHTML){Your.style.color='darkgreen'}
+        else{Your.style.color='red'}
+        Correct.style.color='darkgreen'
+
+        frame.append(number,Your,Correct)
+        Answers.append(frame)
+    }
+     
+     
 }
 
-
+//Gives you a rating based on your performence in the test
 function Compliment(){
-     Result.innerText=`${points}/${Chosen_answers.length} Correct`
+     Result.innerText=`${points}/${Chosen_answers.length} Answers are correct`
      const calc=Number((points/Chosen_answers.length)*100)
      if(calc<20){compliment.innerHTML='Try again next time'}
      if(calc>20 && calc<40){compliment.innerHTML='Decent Work'}

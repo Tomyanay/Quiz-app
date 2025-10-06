@@ -9,18 +9,17 @@
   </head>
   <body>
     <!--Frame1-->
-
+     
     <div class="main1">
      <h1>Custom Quiz</h1>
      <p>Improve your knowlege!!</p>
      <label for="Question_num" title="Number of Questions in the test">Total Questions in test:</label>
-     <input id=Question_num type="number" min="1" max="25">
+     <input id=Question_num type="number" min="1" max="30">
      <button onclick="Quiz_API(1)">Start test</button> 
     </div>
 
-    <!--Frame2-->
 
-   
+    <!--Frame2-->
     <div class="main2">
       <div class="Status">
        <p>Question <span id="Current"></span> of <span id="total"></span></p>
@@ -45,6 +44,15 @@
        
       </div>
     </div>
+
+    <!--Error Messege-->
+    <div class="Error_Messege">
+    <div class="M_Status">
+     <p>Error</p>
+    <i class="fa-solid fa-xmark"></i>
+    </div>
+     <p id="Error">Please Choose an answer!</p>
+    </div>
     
     <!--Frame3-->
     <div class="main3">
@@ -54,10 +62,29 @@
        </div>
        <p class="compliment"></p>
        <label for="Question_num2" title="Number of Questions in the test">Total Questions in test:</label>
-       <input id="Question_num2" type="number" min="1" max="25">
-      <button onclick="Quiz_API(3)">Next test</button>
+       <input id="Question_num2" type="number" min="1" max="30">
+       <button onclick="Quiz_API(3)" class="extra_space">Next test</button>
     </div>
    
+   <!--Answers Page-->
+    <div class="Answers">
+    <h1>Quiz Answers</h1>
+
+    <div class="divided">
+    <p>Your answers</p>
+    <p>Corect answers</p>
+    </div>
+    
+    <!--
+    <div class="Container">
+    <p id="Num">1.</p>
+    <p id="your">Your answer</p>
+    <p id="correct">Correct answer</p>
+    </div>
+    -->
+    
+    </div>
+
     <script src="API.js"></script>
   </body>
 </html>
