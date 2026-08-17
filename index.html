@@ -3,88 +3,105 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quiz</title>
+    <link rel="icon" href="Light_Bulb.png">
+    <title>Quiz App</title>
     <link rel="stylesheet" href="style.css" />
     <script src="https://kit.fontawesome.com/4ba002a44d.js" crossorigin="anonymous"></script>
   </head>
   <body>
     <!--Frame1-->
      
-    <div class="main1">
+    <div id="main1" class="main1">
      <h1>Custom Quiz</h1>
      <p>Improve your knowlege!!</p>
-     <label for="Question_num" title="Number of Questions in the test">Total Questions in test:</label>
-     <input id=Question_num type="number" min="1" max="30">
-     <button onclick="Quiz_API(1)">Start test</button> 
+
+      <div class="Main_Container">
+        <label for="Subjects" title="Number of Questions in the test">Subject of Quiz:</label>
+        <select  id="Subjects" class="Subjects"></select>
+      
+        <label for="Question_Amount" title="Number of Questions in the test">Total Questions in test:</label>
+        <input class="Question_Amount" id=Question_Amount value="1" type="number" min="1" max="50"> 
+     </div> 
+
+     <footer class="Container_Start_Quiz">
+       <button class="Start_Quiz" onclick="Quiz_API()">Start test</button> 
+     </footer>
+
     </div>
 
 
     <!--Frame2-->
-    <div class="main2">
+    <div id="main2" class="main2">
       <div class="Status">
        <p>Question <span id="Current"></span> of <span id="total"></span></p>
        <p id="diff"></p>
       </div>
 
-      <p class="Question"></p>
-      <ul class="Choices">
+      <p id="Question" class="Question"></p>
+      <ul>
         <li></li>
         <li></li>
         <li></li>
         <li></li>
       </ul>
       <div class="Move_Pages">
-        <button class="Prev">Previous</button>
-        <button class="Next">Next </button>
+        <button id="Prev" class="Prev">Previous</button>
+        <button id="Next" class="Next">Next </button>
       </div>
-      <button class="Submit">Submit</button>
+      <section class="Button_Section">
+        <button id="Submit" class="Submit">Submit</button>
+        <button class="Main_menu">Quit Quiz</button>
+      </section>
+        
+
       <div class="main_bar">
-       <div class="Progress"></div>
-       <p class="Precentege"></p>
-       
+        <div id="Progress" class="Progress"></div>
+           <p id="Precentege" class="Precentege"></p>  
+        </div>
       </div>
-    </div>
 
     <!--Error Messege-->
-    <div class="Error_Messege">
+    <div id="Error_Messege" class="Error_Messege">
     <div class="M_Status">
      <p>Error</p>
-    <i class="fa-solid fa-xmark"></i>
+    <i id="fa-xmark" class="fa-solid fa-xmark"></i>
     </div>
-     <p id="Error">Please Choose an answer!</p>
+     <p class="Error" id="Error">Please Choose an answer!</p>
     </div>
     
     <!--Frame3-->
-    <div class="main3">
-       <h1>Test Results:</h1>
+    <div id="main3" class="main3">
+       <h1>Test Results</h1>
        <div class="result_continer">
-        <p class="Result">100</p>   
+        <p id="Result" class="Result">100</p>   
        </div>
-       <p class="compliment"></p>
-       <label for="Question_num2" title="Number of Questions in the test">Total Questions in test:</label>
-       <input id="Question_num2" type="number" min="1" max="30">
-       <button onclick="Quiz_API(3)" class="extra_space">Next test</button>
+       <p id="Compliment" class="Compliment"></p>
+       <section class="Main3Container">
+          <button class="Main_menu">Create Another Test</button>
+       </section>
     </div>
    
    <!--Answers Page-->
-    <div class="Answers">
-    <h1>Quiz Answers</h1>
+    <div id="Show_Answers" class="Show_Answers">
+     <h1>Quiz Answers</h1>
 
-    <div class="divided">
-    <p>Your answers</p>
-    <p>Corect answers</p>
-    </div>
+      <div class="divided">
+       <p>Your answers</p>
+        <p>Correct answers</p>
+      </div>
     
     <!--
     <div class="Container">
-    <p id="Num">1.</p>
-    <p id="your">Your answer</p>
-    <p id="correct">Correct answer</p>
+      <p class="Num">1.</p>
+      <div class="Table_Container">
+       <p>Your answer</p>
+       <p >Correct answer</p>
+      </div> 
     </div>
     -->
     
     </div>
 
-    <script src="API.js"></script>
+    <script type="module" src="API.js"></script>
   </body>
 </html>
